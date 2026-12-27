@@ -56,6 +56,10 @@ class DoctorProfile(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey("users.id"), unique=True, nullable=False)
     specialization = db.Column(db.String(120))
     license_number = db.Column(db.String(100))
+    photo = db.Column(db.Text)  # data URI
+    bio = db.Column(db.Text)
+    experience_years = db.Column(db.Integer)
+    schedule = db.Column(db.String(160))
     user = db.relationship("User", backref=db.backref("doctor_profile", uselist=False))
 
 class Appointment(db.Model):
@@ -93,6 +97,7 @@ class Medicine(db.Model):
     warnings = db.Column(db.Text)
     emoji = db.Column(db.String(8))
     color = db.Column(db.String(9))
+    photo = db.Column(db.Text)  # data URI
     requires_prescription = db.Column(db.Boolean, default=False, nullable=False)
     is_active = db.Column(db.Boolean, default=True, nullable=False)
 
@@ -116,6 +121,7 @@ class Banner(db.Model):
     color_from = db.Column(db.String(9), default="#0D9488")
     color_to = db.Column(db.String(9), default="#0F2747")
     emoji = db.Column(db.String(8), default="✨")
+    photo = db.Column(db.Text)  # data URI
     sort_order = db.Column(db.Integer, default=0, nullable=False)
     is_active = db.Column(db.Boolean, default=True, nullable=False)
 

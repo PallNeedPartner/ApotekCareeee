@@ -7,9 +7,11 @@
     <div data-carousel data-interval="5500" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Info kesehatan dan promo"
          class="relative h-[400px] overflow-hidden rounded-2xl lg:h-[440px]">
       {% for b in banners %}
+      {% set photo = b.photo or (url_for('static', filename='banner/dokter.webp') if b.tag == 'Info Kesehatan') %}
       <div data-slide class="slide absolute inset-0 text-white {{ 'is-active' if loop.first }}" aria-hidden="{{ 'false' if loop.first else 'true' }}"
            style="background-color:color-mix(in srgb,{{ safe_color(b.color_from) }} 70%,#000)">
-        <div class="flex h-full flex-col justify-center px-7 pb-16 pt-8 sm:px-12">
+        {% if photo %}<img src="{{ photo }}" alt="" class="absolute inset-y-0 right-0 hidden h-full w-2/5 {{ 'object-cover' if b.photo else 'object-contain object-bottom pt-4 pr-4' }} sm:block">{% endif %}
+        <div class="flex h-full flex-col justify-center px-7 pb-16 pt-8 sm:px-12 {{ 'sm:max-w-[60%]' if photo }}">
           {% if b.tag %}<p class="text-sm text-white/80">{{ b.tag }}</p>{% endif %}
           <h2 class="mt-3 max-w-xl font-display text-4xl leading-[1.08] sm:text-5xl">{{ b.title }}</h2>
           {% if b.subtitle %}<p class="mt-4 max-w-lg text-base leading-7 text-white/85">{{ b.subtitle }}</p>{% endif %}
@@ -37,6 +39,27 @@
     </aside>
   </div>
 </section>
+
+{# ============ DOKTER ============ #}
+{% if doctors %}
+<section class="mx-auto max-w-7xl px-5 pt-16">
+  <h2 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Dokter kami</h2>
+  <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{% for d in doctors %}
+    <article class="flex gap-4 rounded-2xl border border-ink/10 bg-white p-4">
+      {% if d.photo %}<img src="{{ d.photo }}" alt="{{ d.user.name }}" loading="lazy" class="h-28 w-24 shrink-0 rounded-xl object-cover">
+      {% else %}<div class="grid h-28 w-24 shrink-0 place-items-center rounded-xl bg-[#EFE9DF] text-[#8A8175]">{{ icon('users','w-8 h-8') }}</div>{% endif %}
+      <div class="min-w-0">
+        <h3 class="font-medium text-ink">{{ d.user.name }}</h3>
+        <p class="text-sm text-brand">{{ d.specialization or 'Dokter Umum' }}</p>
+        {% if d.experience_years is not none %}<p class="mt-1 text-xs text-ink-3">Pengalaman {{ d.experience_years }} tahun</p>{% endif %}
+        {% if d.schedule %}<p class="text-xs text-ink-3">{{ d.schedule }}</p>{% endif %}
+        {% if d.bio %}<p class="mt-2 text-sm text-ink-2">{{ d.bio }}</p>{% endif %}
+        <a href="{{ url_for('patient.home') }}" class="mt-2 inline-block text-sm font-medium text-brand hover:underline">Ajukan kunjungan</a>
+      </div>
+    </article>{% endfor %}
+  </div>
+</section>
+{% endif %}
 
 {# ============ LAYANAN ============ #}
 <section class="mx-auto max-w-7xl px-5 pt-16">

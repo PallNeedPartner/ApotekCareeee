@@ -1,5 +1,8 @@
 """Helper tampilan (ikon SVG, format rupiah/tanggal, chip status, ilustrasi produk)."""
+import os
 import re
+
+from flask import url_for
 from datetime import datetime, timedelta
 from markupsafe import Markup, escape
 
@@ -111,6 +114,23 @@ _ART_SIZE = {"text-xl": "w-5 h-5", "text-2xl": "w-6 h-6", "text-4xl": "w-9 h-9",
 
 def art(obj, cls="h-40", emoji_cls="text-6xl"):
     """Placeholder produk/artikel: permukaan netral + ikon garis (tanpa gambar, emoji, atau gradasi)."""
+    photo = getattr(obj, "photo", None)
+    fit = "object-cover"
+    if not photo and hasattr(obj, "title"):   # artikel: ilustrasi buku sesuai topik
+        name = obj.slug if os.path.isfile(os.path.join(os.path.dirname(__file__), "static", "artikel", obj.slug + ".svg")) else "umum"
+        photo = url_for("static", filename="artikel/" + name + ".svg")
+    if not photo and not hasattr(obj, "title"):   # obat tanpa foto unggahan: foto/ilustrasi bawaan
+        base = "obat/" + re.sub(r"[^a-z0-9]+", "-", obj.name.lower()).strip("-")
+        for ext in (".jpg", ".svg"):
+            if os.path.isfile(os.path.join(os.path.dirname(__file__), "static", base + ext)):
+                photo = url_for("static", filename=base + ext)
+                if ext == ".jpg":   # foto produk ditampilkan utuh, tidak dipotong
+                    fit = "object-contain bg-white"
+                break
+    if photo:
+        width = "" if "w-" in cls else "w-full "
+        return Markup('<img src="%s" alt="%s" loading="lazy" class="rounded-xl %s %s">'
+                      % (escape(photo), escape(getattr(obj, "name", "")), fit, escape(width + cls)))
     name = "doc" if hasattr(obj, "title") else "pill"
     size = _ART_SIZE.get(emoji_cls, "w-10 h-10")
     return Markup(

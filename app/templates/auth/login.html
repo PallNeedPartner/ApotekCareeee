@@ -1,10 +1,31 @@
 {% extends "base.html" %}{% block title %}Masuk — KlinikCare{% endblock %}{% block body_class %}bg-paper text-ink{% endblock %}{% block content %}
 <div class="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
-  <div class="hidden bg-ink p-12 text-[#EFE9DE] lg:flex lg:flex-col lg:justify-between">
-    <a href="/" class="flex items-center gap-2 text-lg font-semibold text-white"><span class="grid h-8 w-8 place-items-center rounded-lg bg-brand text-white">{{ icon('plus','w-4 h-4') }}</span>KlinikCare</a>
-    <div><h1 class="max-w-lg font-display text-5xl leading-[1.08] text-white">Obat, kunjungan, dan informasi kesehatan dalam satu akun</h1>
-      <p class="mt-5 max-w-md text-[#B9B1A4]">Masuk untuk membeli obat, mengajukan kunjungan ke dokter, dan memantau statusnya.</p></div>
-    <p class="text-sm text-[#8A8175]">KlinikCare Management System</p></div>
+  {% set slides = [
+    ('Kunjungan ke dokter, diajukan dari akunmu', 'Pilih dokter, ajukan kunjungan, lalu pantau statusnya.', 'stethoscope', 'Pantau status kunjungan', []),
+    ('Beli obat dari klinik secara online', 'Lihat katalog, pesan, dan bayar lewat akun KlinikCare.', 'pill', 'Toko obat KlinikCare', ['obat/paracetamol-500-mg.jpg','obat/vitamin-c-500-mg.jpg','obat/termometer-digital.jpg']),
+    ('Tanya asisten AI seputar kesehatan', 'Untuk informasi awal, bukan pengganti pemeriksaan dokter.', 'chat', 'Asisten AI setelah login', []),
+    ('Cukupi cairan', 'Minum air putih secara teratur sepanjang hari.', 'heart', 'Tips sehat', ['login/cairan.webp'])
+  ] %}
+  <div class="flex flex-col gap-4 bg-paper-2 p-4 lg:p-10">
+    <a href="/" class="hidden items-center gap-2 text-lg font-semibold text-ink lg:flex"><span class="grid h-8 w-8 place-items-center rounded-lg bg-brand text-white">{{ icon('plus','w-4 h-4') }}</span>KlinikCare</a>
+    <div data-carousel data-interval="5000" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Informasi KlinikCare"
+         class="relative h-72 overflow-hidden rounded-3xl bg-brand text-white lg:h-auto lg:flex-1">
+      {% for title, text, ic, chip, images in slides %}
+      <div data-slide class="slide absolute inset-0 flex flex-col px-6 pb-14 pt-6 lg:px-10 lg:pt-10 {{ 'is-active' if loop.first }}" aria-hidden="{{ 'false' if loop.first else 'true' }}">
+        <h1 class="max-w-md font-display text-3xl leading-[1.1] lg:text-5xl">{{ title }}</h1>
+        <p class="mt-3 max-w-md text-sm text-white/85 lg:text-base">{{ text }}</p>
+        <div class="flex flex-1 flex-col items-center justify-center gap-5 pt-4">
+          <div class="hidden w-full justify-center gap-3 lg:flex">
+            {% for img in images %}<img src="{{ url_for('static', filename=img) }}" alt="" class="rounded-2xl bg-white object-contain p-2 {{ 'max-h-56 w-full max-w-md' if images|length == 1 else 'h-32 w-32' }}">
+            {% else %}<span class="grid h-40 w-40 place-items-center rounded-full bg-white/15">{{ icon(ic,'w-20 h-20') }}</span>{% endfor %}
+          </div>
+          <span class="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-medium text-ink">{{ icon(ic,'w-4 h-4') }}{{ chip }}</span>
+        </div>
+      </div>
+      {% endfor %}
+      <div class="absolute bottom-5 left-0 right-0 flex justify-center gap-2">{% for slide in slides %}<button type="button" data-dot class="dot {{ 'is-active' if loop.first }}" aria-label="Slide {{ loop.index }}"></button>{% endfor %}</div>
+    </div>
+  </div>
   <div class="flex items-center justify-center p-6">
     <form method="post" class="w-full max-w-sm"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <a href="/" class="flex items-center gap-2 text-lg font-semibold text-ink lg:hidden"><span class="grid h-8 w-8 place-items-center rounded-lg bg-brand text-white">{{ icon('plus','w-4 h-4') }}</span>KlinikCare</a>

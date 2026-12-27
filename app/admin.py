@@ -9,6 +9,7 @@ from app.services import TRANSITIONS, cancel_order, expire_stale_orders
 from app.ui import safe_color
 from app.utils import roles_required
 from datetime import datetime
+from base64 import b64encode
 
 admin_bp = Blueprint("admin", __name__)
 
@@ -17,6 +18,21 @@ def _int(value, default=0, minimum=0):
         return max(minimum, int(value))
     except (TypeError, ValueError):
         return default
+
+def _read_photo():
+    """Foto dari form sebagai data URI (disimpan di database karena Vercel tidak bisa menulis file)."""
+    f = request.files.get("photo")
+    if not f or not f.filename:
+        return None
+    data = f.read(200 * 1024 + 1)
+    kind = ("jpeg" if data.startswith(b"\xff\xd8\xff")
+            else "png" if data.startswith(b"\x89PNG\r\n\x1a\n")
+            else "webp" if data[:4] == b"RIFF" and data[8:12] == b"WEBP"
+            else None)
+    if not kind or len(data) > 200 * 1024:
+        flash("Foto tidak disimpan: gunakan JPG, PNG, atau WebP maksimal 200 KB.", "error")
+        return None
+    return f"data:image/{kind};base64,{b64encode(data).decode()}"
 
 def _hex(value, default):
     return safe_color((value or "").strip(), default)
@@ -80,6 +96,7 @@ def users():
 
     return render_template(
         "admin/users.html",
+        doctors=DoctorProfile.query.order_by(DoctorProfile.id).all(),
         users=User.query.order_by(User.created_at.desc()).all(),
         roles=Role.query.filter(Role.name != "admin").all(),
         role_labels={
@@ -257,6 +274,8 @@ def _fill_medicine(item):
 
     item.emoji = (f.get("emoji", "").strip() or "💊")[:8]
     item.color = _hex(f.get("color"), "#0D9488")
+
+    item.photo = _read_photo() or item.photo
 
     item.requires_prescription = (
         f.get("requires_prescription") == "on"
@@ -448,6 +467,7 @@ def banners():
 
             db.session.add(
                 Banner(
+                    photo=_read_photo(),
                     tag=f.get("tag", "").strip()[:60],
                     title=f.get("title").strip()[:160],
                     subtitle=f.get("subtitle", "").strip()[:300],
@@ -484,6 +504,37 @@ def banners():
             Banner.id
         ).all()
     )
+
+@admin_bp.post("/banners/<int:banner_id>/photo")
+@roles_required("admin")
+def banner_photo(banner_id):
+
+    b = db.get_or_404(Banner, banner_id)
+    photo = _read_photo()
+
+    if photo:
+        b.photo = photo
+        db.session.commit()
+        flash("Foto banner disimpan.", "success")
+
+    return redirect(url_for("admin.banners"))
+
+@admin_bp.post("/doctors/<int:doctor_id>")
+@roles_required("admin")
+def doctor_profile(doctor_id):
+
+    d = db.get_or_404(DoctorProfile, doctor_id)
+    f = request.form
+
+    d.specialization = f.get("specialization", "").strip()[:120] or None
+    d.experience_years = _int(f.get("experience_years"), None)
+    d.schedule = f.get("schedule", "").strip()[:160] or None
+    d.bio = f.get("bio", "").strip()[:500] or None
+    d.photo = _read_photo() or d.photo
+    db.session.commit()
+    flash("Profil dokter disimpan.", "success")
+
+    return redirect(url_for("admin.users"))
 
 @admin_bp.post("/banners/<int:banner_id>/toggle")
 @roles_required("admin")

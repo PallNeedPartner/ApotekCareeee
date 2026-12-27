@@ -54,7 +54,7 @@
             </div>
         </div>
 
-        <form method="post" class="mt-5 grid grid-cols-2 gap-4 text-xs font-semibold">
+        <form method="post" class="mt-5 grid grid-cols-2 gap-4 text-xs font-semibold" enctype="multipart/form-data">
 
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
@@ -82,6 +82,11 @@
                        maxlength="60"
                        placeholder="Info Kesehatan"
                        class="{{ inp }}">
+            </label>
+
+            <label class="col-span-2">
+                Foto (JPG/PNG/WebP, maks 200 KB)
+                <input name="photo" type="file" accept="image/jpeg,image/png,image/webp" class="{{ inp }}">
             </label>
 
             <label>
@@ -165,7 +170,7 @@
                     <div class="relative grid h-28 w-full shrink-0 place-items-center overflow-hidden rounded-2xl text-5xl sm:w-40"
                          style="background: linear-gradient(120deg, {{ b.color_from|e }}, {{ b.color_to|e }});">
 
-                        <span class="relative z-10">{{ b.emoji }}</span>
+                        {% if b.photo %}<img src="{{ b.photo }}" alt="" class="absolute inset-0 z-10 h-full w-full object-cover">{% else %}<span class="relative z-10">{{ b.emoji }}</span>{% endif %}
 
                         <div class="absolute -right-5 -top-8 h-24 w-24 rounded-full bg-white/10"></div>
                         <div class="absolute -bottom-10 -left-5 h-24 w-24 rounded-full bg-white/10"></div>
@@ -207,6 +212,12 @@
                         </div>
 
                     </div>
+
+                    <form method="post" enctype="multipart/form-data" action="{{ url_for('admin.banner_photo', banner_id=b.id) }}" class="flex w-full items-center gap-2 text-xs">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input name="photo" type="file" required accept="image/jpeg,image/png,image/webp">
+                        <button class="rounded-xl border border-slate-200 px-3 py-2 font-bold">Simpan foto</button>
+                    </form>
 
                     <!-- AKSI BANNER -->
                     <div class="flex w-full items-center gap-2 sm:w-auto">

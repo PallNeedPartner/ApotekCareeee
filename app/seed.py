@@ -25,6 +25,7 @@ MED_COLUMNS = {
     "color": "VARCHAR(9)",
     "requires_prescription": "BOOLEAN NOT NULL DEFAULT FALSE",
     "is_active": "BOOLEAN NOT NULL DEFAULT TRUE",
+    "photo": "TEXT",
 }
 
 
@@ -53,7 +54,17 @@ def _add_missing(table, columns):
     db.session.commit()
 
 
+DOCTOR_COLUMNS = {
+    "photo": "TEXT",
+    "bio": "TEXT",
+    "experience_years": "INTEGER",
+    "schedule": "VARCHAR(160)",
+}
+
+
 def ensure_columns():
+    _add_missing("doctor_profiles", DOCTOR_COLUMNS)
+    _add_missing("banners", {"photo": "TEXT"})
     _add_missing("medicines", MED_COLUMNS)
     _add_missing("appointments", APPT_COLUMNS)
     _add_missing("users", USER_COLUMNS)

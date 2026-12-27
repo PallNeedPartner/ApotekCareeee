@@ -37,7 +37,8 @@ def index():
     featured = [m for m in meds if m.price > 0][:12]
     cats = [(c, e) for c, e in CATEGORIES if any(m.category == c for m in featured)]
     articles = Article.query.filter_by(is_published=True).order_by(Article.published_at.desc()).limit(4).all()
-    return render_template("home/index.html", banners=banners, featured=featured, cats=cats, articles=articles)
+    doctors = [d for d in DoctorProfile.query.order_by(DoctorProfile.id).all() if d.user.is_active]
+    return render_template("home/index.html", doctors=doctors, banners=banners, featured=featured, cats=cats, articles=articles)
 
 
 @main_bp.route("/artikel")

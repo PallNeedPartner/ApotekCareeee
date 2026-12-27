@@ -5,7 +5,7 @@
 
 <details class="group mt-6 rounded-3xl border border-slate-100 bg-white soft-shadow" {{ 'open' if item }}>
   <summary class="flex items-center gap-3 p-6 font-extrabold text-navy"><span class="grid h-9 w-9 place-items-center rounded-xl bg-teal text-white">{{ icon('edit' if item else 'plus','w-4 h-4') }}</span>{{ 'Ubah: ' ~ item.name if item else 'Tambah obat baru' }}<span class="ml-auto transition group-open:rotate-180">{{ icon('chevron-down','w-4 h-4 text-slate-400') }}</span></summary>
-  <form method="post" action="{{ url_for('admin.medicine_edit', med_id=item.id) if item else url_for('admin.medicines') }}" class="grid gap-3 px-6 pb-6 md:grid-cols-4">
+  <form method="post" action="{{ url_for('admin.medicine_edit', med_id=item.id) if item else url_for('admin.medicines') }}" enctype="multipart/form-data" class="grid gap-3 px-6 pb-6 md:grid-cols-4">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <label class="text-xs font-semibold md:col-span-2">Nama obat<input name="name" required value="{{ item.name if item }}" class="mt-1 {{ inp }}"></label>
     <label class="text-xs font-semibold">Kategori<select name="category" class="mt-1 {{ inp }}">{% for c,e in categories %}<option value="{{ c }}" {{ 'selected' if item and item.category==c }}>{{ c }}</option>{% endfor %}</select></label>
@@ -16,6 +16,7 @@
     <label class="text-xs font-semibold">Kemasan<input name="packaging" value="{{ item.packaging or '' if item }}" placeholder="Strip • 10 tablet" class="mt-1 {{ inp }}"></label>
     <label class="text-xs font-semibold">Produsen<input name="manufacturer" value="{{ item.manufacturer or '' if item }}" class="mt-1 {{ inp }}"></label>
     <label class="text-xs font-semibold">Emoji ilustrasi<input name="emoji" maxlength="8" value="{{ item.emoji or '💊' if item else '💊' }}" class="mt-1 {{ inp }}"></label>
+    <label class="text-xs font-semibold md:col-span-2">Foto obat (JPG/PNG/WebP, maks 200 KB)<input name="photo" type="file" accept="image/jpeg,image/png,image/webp" class="mt-1 {{ inp }}"></label>
     <label class="text-xs font-semibold">Warna<input name="color" type="color" value="{{ safe_color(item.color) if item else '#0D9488' }}" class="mt-1 h-[42px] w-full rounded-xl border border-slate-200 p-1"></label>
     <label class="flex items-center gap-2 pt-5 text-sm font-semibold"><input type="checkbox" name="requires_prescription" {{ 'checked' if item and item.requires_prescription }} class="h-4 w-4 accent-teal"> Perlu resep dokter</label>
     <label class="text-xs font-semibold md:col-span-4">Deskripsi<textarea name="description" rows="2" class="mt-1 {{ inp }}">{{ item.description or '' if item }}</textarea></label>
