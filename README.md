@@ -11,7 +11,7 @@ Starter aplikasi web responsif berbasis Flask + PostgreSQL dengan desain Teal & 
 - Dashboard ringkasan.
 - Manajemen dasar obat dan stok.
 - Portal pasien untuk melihat nomor RM dan mengajukan kunjungan.
-- Endpoint AI Assistant menggunakan Google Gemini API.
+- Endpoint AI Assistant menggunakan Groq API.
 - CSRF protection, session cookie flags, dan pembatasan akses role dasar.
 - Layout responsif untuk desktop, tablet, dan smartphone.
 
@@ -49,7 +49,7 @@ Buat database PostgreSQL:
 CREATE DATABASE klinikcare;
 ```
 
-Edit `.env` dan sesuaikan `DATABASE_URL`, `SECRET_KEY`, serta `GEMINI_API_KEY` (dan opsional `GEMINI_MODEL`).
+Edit `.env` dan sesuaikan `DATABASE_URL`, `SECRET_KEY`, serta `GROQ_API_KEY` (dan opsional `GROQ_MODEL`).
 Jangan pernah memasukkan API key ke JavaScript atau mengunggah file `.env` ke GitHub.
 
 Jalankan:
@@ -117,7 +117,7 @@ Tombol dan alur OAuth belum diaktifkan karena memerlukan konfigurasi aplikasi de
 
 ## Catatan AI
 
-AI route `/ai/chat` hanya tersedia bagi pengguna yang sudah login. Masukkan `GEMINI_API_KEY` di backend `.env`. AI dibuat untuk informasi umum dan edukasi, bukan diagnosis atau resep. Pemakaian dibatasi 20 pesan per pengguna per jam. Tambahkan logging yang meminimalkan data dan kebijakan retensi sebelum production.
+AI route `/ai/chat` hanya tersedia bagi pengguna yang sudah login. Masukkan `GROQ_API_KEY` di backend `.env`. AI dibuat untuk informasi umum dan edukasi, bukan diagnosis atau resep. Pemakaian dibatasi 20 pesan per pengguna per jam. Tambahkan logging yang meminimalkan data dan kebijakan retensi sebelum production.
 
 ## Penting sebelum digunakan klinik sungguhan
 

@@ -1,8 +1,8 @@
-"""AI assistant: wajib login, validasi input, kuota 20 pesan/jam. Pemanggilan Gemini di-mock (tanpa jaringan)."""
+"""AI assistant: wajib login, validasi input, kuota 20 pesan/jam. Pemanggilan Groq di-mock (tanpa jaringan)."""
 
 
 def _mock(monkeypatch):
-    monkeypatch.setattr("app.ai.ask_gemini", lambda message, history=None: "jawaban uji")
+    monkeypatch.setattr("app.ai.ask_ai", lambda message, history=None: "jawaban uji")
 
 
 def test_ai_wajib_login(app):
@@ -30,6 +30,6 @@ def test_ai_kuota_20_pesan_per_jam(make_user, login, monkeypatch):
 def test_ai_error_produksi_tidak_membocorkan_detail(make_user, login, monkeypatch):
     def boom(message, history=None):
         raise RuntimeError("DETAIL-INTERNAL-RAHASIA")
-    monkeypatch.setattr("app.ai.ask_gemini", boom)
+    monkeypatch.setattr("app.ai.ask_ai", boom)
     r = login(make_user("pasien")).post("/ai/chat", json={"message": "halo"})
     assert r.status_code == 502 and b"DETAIL-INTERNAL-RAHASIA" not in r.data

@@ -1,5 +1,8 @@
 import os
+import json
 import logging
+import urllib.error
+import urllib.request
 from datetime import datetime, timedelta
 from flask import Blueprint, render_template, request, jsonify, current_app
 from flask_login import current_user
@@ -9,11 +12,11 @@ from app import db
 ai_bp = Blueprint("ai", __name__)
 log = logging.getLogger(__name__)
 
-DEFAULT_MODEL = "gemini-3.5-flash-lite"   # lebih cepat dan hemat; bisa diganti lewat GEMINI_MODEL
-FALLBACK_MODELS = ["gemini-3.5-flash", "gemini-2.5-flash-lite"]
+API_URL = "https://api.groq.com/openai/v1/chat/completions"
+DEFAULT_MODEL = "openai/gpt-oss-120b"   # bisa diganti lewat GROQ_MODEL
 MAX_HISTORY = 10          # jumlah pesan terakhir yang dikirim sebagai konteks
-MAX_OUTPUT_TOKENS = 700   # jawaban singkat = lebih cepat
-REQUEST_TIMEOUT_MS = 25000
+MAX_OUTPUT_TOKENS = 1000  # jawaban singkat = lebih cepat
+REQUEST_TIMEOUT = 25      # detik
 LIMIT_PER_HOUR = 20       # kuota pesan AI per pengguna per jam (BUG-02)
 
 SYSTEM_PROMPT = """
@@ -30,49 +33,47 @@ Aturan:
 """
 
 
-def _build_contents(message, history):
-    contents = []
+def _build_messages(message, history):
+    messages = [{"role": "system", "content": SYSTEM_PROMPT}]
     for h in (history or [])[-MAX_HISTORY:]:
-        role = "model" if h.get("role") == "model" else "user"
+        role = "assistant" if h.get("role") == "model" else "user"
         text = str(h.get("text", "")).strip()[:4000]
         if text:
-            contents.append({"role": role, "parts": [{"text": text}]})
-    contents.append({"role": "user", "parts": [{"text": message}]})
-    return contents
+            messages.append({"role": role, "content": text})
+    messages.append({"role": "user", "content": message})
+    return messages
 
 
-def ask_gemini(message, history=None):
-    # Import di dalam fungsi: aplikasi tetap bisa start walau paket/API key bermasalah.
-    from google import genai
-    from google.genai import types
-
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+def ask_ai(message, history=None):
+    api_key = os.getenv("GROQ_API_KEY", "").strip()
     if not api_key or api_key.startswith("isi_"):
-        raise ValueError("GEMINI_API_KEY belum diatur di file .env / Environment Variables.")
+        raise ValueError("GROQ_API_KEY belum diatur di file .env / Environment Variables.")
 
-    client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=REQUEST_TIMEOUT_MS))
-    contents = _build_contents(message, history)
-    primary = os.getenv("GEMINI_MODEL", DEFAULT_MODEL).strip() or DEFAULT_MODEL
-    models = [primary] + [m for m in FALLBACK_MODELS if m != primary]
-
-    last_err = None
-    for model in models:
-        try:
-            resp = client.models.generate_content(
-                model=model,
-                contents=contents,
-                config=types.GenerateContentConfig(
-                    system_instruction=SYSTEM_PROMPT,
-                    max_output_tokens=MAX_OUTPUT_TOKENS,
-                ),
-            )
-            if resp.text:
-                return resp.text
-            last_err = RuntimeError(f"Respons kosong dari {model}")
-        except Exception as e:  # coba model berikutnya
-            log.exception("Gemini error (model=%s)", model)
-            last_err = e
-    raise last_err
+    body = {
+        "model": os.getenv("GROQ_MODEL", "").strip() or DEFAULT_MODEL,
+        "messages": _build_messages(message, history),
+        "max_completion_tokens": MAX_OUTPUT_TOKENS,
+        "reasoning_effort": "low",  # jawaban cepat, token tidak habis untuk "berpikir"
+        "include_reasoning": False,
+    }
+    req = urllib.request.Request(
+        API_URL,
+        data=json.dumps(body).encode(),
+        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json", "User-Agent": "ApotekCare/1.0"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
+            answer = json.load(resp)["choices"][0]["message"]["content"]
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode(errors="replace")[:300]
+        log.error("Groq error %s: %s", e.code, detail)
+        raise RuntimeError(f"Groq HTTP {e.code}: {detail}") from e
+    except Exception:
+        log.exception("Groq error")
+        raise
+    if not answer:
+        raise RuntimeError("Respons kosong dari Groq")
+    return answer
 
 
 def _check_quota(user):
@@ -109,7 +110,7 @@ def chat():
         return jsonify(error=f"Batas pemakaian AI tercapai ({LIMIT_PER_HOUR} pesan per jam). Coba lagi dalam {wait} menit."), 429
 
     try:
-        return jsonify(answer=ask_gemini(message, data.get("history")))
+        return jsonify(answer=ask_ai(message, data.get("history")))
     except ValueError as e:
         return jsonify(error=str(e)), 500
     except Exception as e:
