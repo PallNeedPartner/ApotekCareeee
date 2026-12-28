@@ -175,7 +175,7 @@ def spark(values, color="#0D9488", w=120, h=36):
 
 
 ROLE_LABELS = {
-    "admin": "Admin Klinik", "dokter": "Dokter", "perawat": "Perawat / Farmasi",
+    "admin": "Admin Apotek", "dokter": "Dokter", "perawat": "Perawat / Farmasi",
     "resepsionis": "Resepsionis", "kasir": "Kasir", "pasien": "Pasien",
 }
 

@@ -1,4 +1,4 @@
-{% extends shell %}{% block title %}Keranjang — KlinikCare{% endblock %}
+{% extends shell %}{% block title %}Keranjang — ApotekCare{% endblock %}
 {% block main %}
 <h1 class="text-3xl font-extrabold text-navy">Keranjang Belanja 🛒</h1>
 {% if not lines %}
@@ -28,7 +28,7 @@
     <h2 class="font-bold text-navy">Ringkasan</h2>
     <dl class="mt-4 space-y-3 text-sm"><div class="flex justify-between"><dt class="text-slate-500">Subtotal</dt><dd class="font-semibold">{{ subtotal|rupiah }}</dd></div>
       <div class="flex justify-between"><dt class="text-slate-500">Ongkir</dt><dd class="text-slate-500">dihitung saat checkout</dd></div></dl>
-    <p class="mt-3 rounded-xl bg-teal/5 p-3 text-xs text-teal">Gratis ongkir pengantaran untuk belanja ≥ {{ free_min|rupiah }}. Ambil di klinik selalu gratis.</p>
+    <p class="mt-3 rounded-xl bg-teal/5 p-3 text-xs text-teal">Gratis ongkir pengantaran untuk belanja ≥ {{ free_min|rupiah }}. Ambil di apotek selalu gratis.</p>
     <div class="mt-5 flex justify-between border-t border-slate-100 pt-4"><span class="font-bold">Total</span><span class="text-xl font-extrabold text-navy">{{ subtotal|rupiah }}</span></div>
     {% if can_checkout %}
       {% if current_user.is_authenticated %}<a href="{{ url_for('shop.checkout') }}" class="mt-5 block rounded-full bg-teal py-3 text-center font-bold text-white hover:bg-teal-700">Lanjut ke Checkout</a>

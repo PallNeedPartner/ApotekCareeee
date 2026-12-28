@@ -1,4 +1,4 @@
-{% extends shell %}{% block title %}KlinikCare — Sehat bersama, lebih baik{% endblock %}
+{% extends shell %}{% block title %}ApotekCare — Sehat bersama, lebih baik{% endblock %}
 {% block main_wrap %}
 
 {# ============ HERO: banner (dikelola admin) + obat populer ============ #}
@@ -67,7 +67,7 @@
   <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
     {% for ico,title,desc,href in [
       ('pill','Toko Obat','Obat dan vitamin dengan info lengkap',url_for('shop.catalog')),
-      ('calendar','Kunjungan Klinik' if user_role in (None,'pasien') else 'Dashboard Klinik','Ajukan jadwal lewat portal pasien' if user_role in (None,'pasien') else 'Kelola operasional klinik',url_for('patient.home') if user_role in (None,'pasien') else url_for('main.dashboard')),
+      ('calendar','Kunjungan Apotek' if user_role in (None,'pasien') else 'Dashboard Apotek','Ajukan jadwal lewat portal pasien' if user_role in (None,'pasien') else 'Kelola operasional apotek',url_for('patient.home') if user_role in (None,'pasien') else url_for('main.dashboard')),
       ('chat','AI Assistant','Tanya info kesehatan umum kapan saja',url_for('ai.page')),
       ('doc','Artikel Kesehatan','Edukasi dan tips sehat terkini',url_for('main.articles')),
       ('receipt','Pesanan Saya','Pantau status dan pembayaran pesanan',url_for('shop.orders')),
@@ -93,9 +93,9 @@
 {# ============ KENAPA ============ #}
 <section class="mx-auto max-w-7xl px-5 pt-20">
   <div class="grid gap-10 rounded-2xl border border-ink/10 bg-white p-8 md:grid-cols-[1.1fr_1fr] md:p-12">
-    <div><h2 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Layanan klinik yang lebih terhubung</h2>
-      <p class="mt-3 max-w-lg text-ink-2">Dari informasi obat sampai pendaftaran kunjungan, semuanya ada dalam satu akun KlinikCare.</p>
-      <ul class="mt-6 space-y-3 text-sm text-ink">{% for t in ['Informasi obat lengkap sebelum membeli','Pembayaran mudah: QRIS, Virtual Account, e-wallet','Ambil di klinik atau diantar ke rumah','Obat resep hanya dengan resep dokter'] %}<li class="flex items-center gap-3"><span class="text-brand">{{ icon('check','w-4 h-4') }}</span>{{ t }}</li>{% endfor %}</ul>
+    <div><h2 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">Layanan apotek yang lebih terhubung</h2>
+      <p class="mt-3 max-w-lg text-ink-2">Dari informasi obat sampai pendaftaran kunjungan, semuanya ada dalam satu akun ApotekCare.</p>
+      <ul class="mt-6 space-y-3 text-sm text-ink">{% for t in ['Informasi obat lengkap sebelum membeli','Pembayaran mudah: QRIS, Virtual Account, e-wallet','Ambil di apotek atau diantar ke rumah','Obat resep hanya dengan resep dokter'] %}<li class="flex items-center gap-3"><span class="text-brand">{{ icon('check','w-4 h-4') }}</span>{{ t }}</li>{% endfor %}</ul>
       <div class="mt-7 flex flex-wrap gap-3">{% if current_user.is_authenticated %}<a href="{{ url_for('main.dashboard') }}" class="inline-flex h-11 items-center rounded-lg bg-brand px-5 text-sm font-medium text-white transition-colors hover:bg-brand-700">Buka akun saya</a>{% else %}<a href="{{ url_for('auth.signup') }}" class="inline-flex h-11 items-center rounded-lg bg-brand px-5 text-sm font-medium text-white transition-colors hover:bg-brand-700">Buat akun pasien</a><a href="{{ url_for('auth.login') }}" class="inline-flex h-11 items-center rounded-lg border border-ink/10 px-5 text-sm font-medium text-ink transition-colors hover:bg-paper-2">Masuk</a>{% endif %}</div></div>
     <ol class="self-center divide-y divide-ink/10 rounded-xl border border-ink/10">{% for n,t,d in [('1','Buat akun pasien','Daftar dengan email, tanpa biaya'),('2','Pilih layanan','Beli obat atau ajukan kunjungan ke dokter'),('3','Pantau di portal','Lihat status pesanan dan antrean kunjungan')] %}<li class="flex items-start gap-4 p-4"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-paper-2 text-sm font-medium text-ink tnum">{{ n }}</span><div><p class="font-medium text-ink">{{ t }}</p><p class="text-sm text-ink-3">{{ d }}</p></div></li>{% endfor %}</ol>
   </div>

@@ -1,4 +1,4 @@
-{% extends "layouts/staff.html" %}{% block title %}Pesanan Obat — KlinikCare{% endblock %}{% block main %}
+{% extends "layouts/staff.html" %}{% block title %}Pesanan Obat — ApotekCare{% endblock %}{% block main %}
 <h1 class="text-3xl font-extrabold text-navy">Pesanan Obat</h1><p class="mt-1 text-sm text-slate-500">Konfirmasi pembayaran di kasir, proses, dan selesaikan pesanan.</p>
 <div class="no-scrollbar mt-5 flex gap-2 overflow-x-auto pb-1">
   <a href="{{ url_for('admin.orders') }}" class="shrink-0 rounded-full px-4 py-2 text-sm font-semibold {{ 'bg-teal text-white' if not status else 'border border-slate-200 bg-white text-slate-600' }}">Semua</a>
@@ -7,7 +7,7 @@
   <thead class="bg-slate-50 text-xs text-slate-500"><tr><th class="rounded-l-xl px-4 py-3">Kode</th><th class="px-4">Penerima</th><th class="px-4">Produk</th><th class="px-4">Pembayaran</th><th class="px-4">Total</th><th class="px-4">Status</th><th class="rounded-r-xl px-4 text-right">Aksi</th></tr></thead>
   <tbody>{% for o in orders %}<tr class="border-b border-slate-50 align-top">
     <td class="px-4 py-3.5"><a class="font-bold text-teal" href="{{ url_for('shop.order_detail', code=o.code) }}">{{ o.code }}</a><p class="text-xs text-slate-400">{{ o.created_at|tanggal(true) }}</p></td>
-    <td class="px-4"><p class="font-semibold">{{ o.recipient_name }}</p><p class="text-xs text-slate-400">{{ 'Ambil di klinik' if o.delivery_method=='ambil' else 'Diantar' }}</p></td>
+    <td class="px-4"><p class="font-semibold">{{ o.recipient_name }}</p><p class="text-xs text-slate-400">{{ 'Ambil di apotek' if o.delivery_method=='ambil' else 'Diantar' }}</p></td>
     <td class="max-w-[16rem] px-4 text-slate-600">{% for it in o.items %}<span class="block truncate">{{ it.quantity }}× {{ it.name }}</span>{% endfor %}</td>
     <td class="px-4 text-slate-600">{{ payment_methods.get(o.payment_method,{}).get('label', o.payment_method) }}</td>
     <td class="px-4 font-bold text-navy">{{ o.total|rupiah }}</td><td class="px-4">{{ chip(o.status) }}</td>

@@ -202,14 +202,14 @@ BANNERS = [
     dict(tag="Toko Obat", title="Demam & Flu? Kenali Dulu Obat yang Tepat",
          subtitle="Baca indikasi, aturan pakai, dan peringatan setiap obat sebelum membeli — semua tersedia di halaman detail.",
          cta_text="Jelajahi Toko Obat", cta_url="/obat", color_from="#4F46E5", color_to="#0EA5E9", emoji="💊"),
-    dict(tag="Layanan Klinik", title="Ajukan Kunjungan Tanpa Antre Panjang",
+    dict(tag="Layanan Apotek", title="Ajukan Kunjungan Tanpa Antre Panjang",
          subtitle="Pilih jadwal dari rumah lewat portal pasien, lalu datang sesuai jam yang kamu ajukan.",
          cta_text="Buka Portal Pasien", cta_url="/portal", color_from="#E11D48", color_to="#F472B6", emoji="🩺"),
     dict(tag="Tips Sehat", title="Cukupi Cairan Tubuh Setiap Hari",
          subtitle="Air putih membantu pencernaan, suhu tubuh, dan konsentrasi. Yuk kenali tanda tubuh kekurangan cairan.",
          cta_text="Baca Artikel", cta_url="/artikel", color_from="#0891B2", color_to="#22D3EE", emoji="💧"),
-    dict(tag="Asisten AI", title="Tanya KlinikCare AI Kapan Saja",
-         subtitle="Dapatkan informasi umum seputar kesehatan dan layanan klinik. Bukan pengganti dokter.",
+    dict(tag="Asisten AI", title="Tanya ApotekCare AI Kapan Saja",
+         subtitle="Dapatkan informasi umum seputar kesehatan dan layanan apotek. Bukan pengganti dokter.",
          cta_text="Mulai Bertanya", cta_url="/ai", color_from="#D97706", color_to="#F59E0B", emoji="✨"),
 ]
 

@@ -55,11 +55,11 @@
   <!-- LOGO + TOMBOL TUTUP -->
   <div class="mb-6 flex items-center gap-1 pt-1">
     <a href="{{ url_for('doctor.overview' if user_role == 'dokter' else 'main.dashboard') }}"
-       class="sb-brand flex min-w-0 flex-1 items-center gap-3 px-2" title="KlinikCare">
+       class="sb-brand flex min-w-0 flex-1 items-center gap-3 px-2" title="ApotekCare">
       <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-teal">{{ icon('plus','w-5 h-5') }}</span>
       <span class="sb-label min-w-0">
-        <span class="block text-lg font-extrabold leading-tight">KlinikCare</span>
-        <span class="block text-[11px] text-slate-400">SIM Klinik v2.4</span>
+        <span class="block text-lg font-extrabold leading-tight">ApotekCare</span>
+        <span class="block text-[11px] text-slate-400">SIM Apotek v2.4</span>
       </span>
     </a>
     <button type="button" data-sb-toggle aria-label="Ciutkan sidebar"
@@ -135,7 +135,7 @@
     <div class="sb-help rounded-2xl bg-white/5 p-4 text-center">
       <span class="mx-auto grid h-9 w-9 place-items-center rounded-full bg-teal/90">{{ icon('phone','w-4 h-4') }}</span>
       <p class="mt-2 text-sm font-bold">Butuh Bantuan?</p>
-      <p class="text-xs text-slate-400">Hubungi tim IT KlinikCare</p>
+      <p class="text-xs text-slate-400">Hubungi tim IT ApotekCare</p>
       <p class="mt-1 text-sm font-bold">021-1234-5678</p>
     </div>
     {% set logout_cls = 'sb-logout mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 px-3 py-2.5 text-sm font-semibold text-rose-300 hover:bg-rose-500/10' %}

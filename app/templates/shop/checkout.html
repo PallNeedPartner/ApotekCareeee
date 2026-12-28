@@ -1,4 +1,4 @@
-{% extends shell %}{% block title %}Checkout — KlinikCare{% endblock %}
+{% extends shell %}{% block title %}Checkout — ApotekCare{% endblock %}
 {% block main %}
 <h1 class="text-3xl font-extrabold text-navy">Checkout</h1>
 <form method="post" class="mt-6 grid gap-6 lg:grid-cols-[1fr_22rem]">
@@ -13,7 +13,7 @@
     <section class="rounded-3xl border border-slate-100 bg-white p-6">
       <h2 class="flex items-center gap-2 font-bold text-navy">{{ icon('truck','w-5 h-5 text-teal') }} Pengambilan obat</h2>
       <div class="mt-4 grid gap-3 sm:grid-cols-2">
-        {% for val,title,desc in [('ambil','Ambil di klinik','Gratis • siap diambil di apotek klinik'),('antar','Antar ke alamat',ship_fee|rupiah ~ ' • gratis jika belanja ≥ ' ~ (free_min|rupiah))] %}
+        {% for val,title,desc in [('ambil','Ambil di apotek','Gratis • siap diambil di apotek apotek'),('antar','Antar ke alamat',ship_fee|rupiah ~ ' • gratis jika belanja ≥ ' ~ (free_min|rupiah))] %}
         <label class="cursor-pointer rounded-2xl border-2 border-slate-100 p-4 has-[:checked]:border-teal has-[:checked]:bg-teal/5"><input type="radio" name="delivery" value="{{ val }}" {{ 'checked' if form.delivery==val }} class="sr-only" onchange="document.getElementById('addr').classList.toggle('hidden', this.value!=='antar')">
           <span class="block font-bold text-navy">{{ title }}</span><span class="text-xs text-slate-500">{{ desc }}</span></label>{% endfor %}</div>
       <div id="addr" class="{{ '' if form.delivery=='antar' else 'hidden' }} mt-4"><label class="text-sm font-semibold">Alamat lengkap<textarea name="address" rows="3" class="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 font-normal outline-none focus:border-teal focus:ring-2 focus:ring-teal/20" placeholder="Jalan, nomor, kelurahan, kecamatan, kota">{{ form.address }}</textarea></label></div>

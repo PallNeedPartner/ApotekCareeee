@@ -135,7 +135,7 @@ def create_app():
         return {
             "queue_waiting": waiting,
             "can_shop": role != "dokter",
-            "app_name": "KlinikCare",
+            "app_name": "ApotekCare",
             "shell": shell,
             "user_role": role,
             "cart_count": services.cart_count(),

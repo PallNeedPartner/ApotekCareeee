@@ -17,7 +17,7 @@ PAYMENT_METHODS = {
     "va_mandiri": {"label": "Mandiri Virtual Account", "desc": "Transfer lewat ATM, Livin', atau internet banking", "icon": "card"},
     "va_bni": {"label": "BNI Virtual Account", "desc": "Transfer lewat ATM, BNI Mobile, atau internet banking", "icon": "card"},
     "gopay": {"label": "GoPay", "desc": "Bayar langsung dari aplikasi e-wallet", "icon": "phone"},
-    "klinik": {"label": "Bayar di Kasir Klinik", "desc": "Tunjukkan kode pesanan ke kasir, bayar tunai/kartu", "icon": "receipt"},
+    "klinik": {"label": "Bayar di Kasir Apotek", "desc": "Tunjukkan kode pesanan ke kasir, bayar tunai/kartu", "icon": "receipt"},
 }
 VA_PREFIX = {"va_bca": "39011", "va_mandiri": "88608", "va_bni": "8808"}
 
@@ -40,7 +40,7 @@ APPT_TRANSITIONS = {
 }
 APPT_HELP = {
     "Menunggu": "Menunggu konfirmasi dokter",
-    "Dipanggil": "Dokter menerima keluhan — silakan datang ke klinik",
+    "Dipanggil": "Dokter menerima keluhan — silakan datang ke apotek",
     "Diperiksa": "Sedang diperiksa dokter",
     "Selesai": "Konsultasi selesai",
     "Ditolak": "Keluhan tidak dapat diproses",

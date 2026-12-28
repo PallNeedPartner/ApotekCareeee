@@ -64,7 +64,7 @@ def login():
 
                 flash(
                     "Akun Anda telah dinonaktifkan oleh administrator. "
-                    "Silakan hubungi pihak klinik untuk informasi lebih lanjut.",
+                    "Silakan hubungi pihak apotek untuk informasi lebih lanjut.",
                     "error"
                 )
 
@@ -199,7 +199,7 @@ def signup():
                 login_user(user)
 
                 flash(
-                    "Akun berhasil dibuat. Selamat datang di KlinikCare.",
+                    "Akun berhasil dibuat. Selamat datang di ApotekCare.",
                     "success"
                 )
 

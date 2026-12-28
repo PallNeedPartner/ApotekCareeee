@@ -1,4 +1,4 @@
-{% extends shell %}{% block title %}{{ m.name }} — KlinikCare{% endblock %}
+{% extends shell %}{% block title %}{{ m.name }} — ApotekCare{% endblock %}
 {% block main %}
 <nav class="mb-5 flex items-center gap-1 text-sm text-slate-500"><a href="{{ url_for('shop.catalog') }}" class="hover:text-teal">Toko Obat</a>{{ icon('chevron-right','w-4 h-4') }}<a href="{{ url_for('shop.catalog', kategori=m.category) }}" class="hover:text-teal">{{ m.category }}</a>{{ icon('chevron-right','w-4 h-4') }}<span class="truncate font-semibold text-navy">{{ m.name }}</span></nav>
 <div class="grid gap-8 lg:grid-cols-[1fr_1.1fr]">
@@ -15,7 +15,7 @@
     <p class="mt-5 text-3xl font-extrabold text-navy">{{ m.price|rupiah if m.price>0 else 'Harga belum diatur' }} <span class="text-sm font-medium text-slate-400">/ {{ m.unit }}</span></p>
 
     {% if m.requires_prescription %}
-    <div class="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">{{ icon('alert','w-5 h-5 inline -mt-0.5') }} <strong>Obat resep.</strong> Produk ini tidak dapat dibeli bebas. Dapatkan resep dari dokter, lalu tebus melalui apotek klinik.
+    <div class="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">{{ icon('alert','w-5 h-5 inline -mt-0.5') }} <strong>Obat resep.</strong> Produk ini tidak dapat dibeli bebas. Dapatkan resep dari dokter, lalu tebus melalui apotek apotek.
       <a href="{{ url_for('patient.home') }}" class="mt-2 block font-semibold underline">Ajukan kunjungan ke dokter →</a></div>
     {% elif not m.purchasable %}
     <div class="mt-5 rounded-2xl bg-rose-50 p-4 text-sm font-semibold text-rose-700">Produk sedang tidak tersedia.</div>

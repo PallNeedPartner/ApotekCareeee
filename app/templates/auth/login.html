@@ -1,14 +1,14 @@
-{% extends "base.html" %}{% block title %}Masuk — KlinikCare{% endblock %}{% block body_class %}bg-paper text-ink{% endblock %}{% block content %}
+{% extends "base.html" %}{% block title %}Masuk — ApotekCare{% endblock %}{% block body_class %}bg-paper text-ink{% endblock %}{% block content %}
 <div class="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
   {% set slides = [
     ('Kunjungan ke dokter, diajukan dari akunmu', 'Pilih dokter, ajukan kunjungan, lalu pantau statusnya.', 'stethoscope', 'Pantau status kunjungan', []),
-    ('Beli obat dari klinik secara online', 'Lihat katalog, pesan, dan bayar lewat akun KlinikCare.', 'pill', 'Toko obat KlinikCare', ['obat/paracetamol-500-mg.jpg','obat/vitamin-c-500-mg.jpg','obat/termometer-digital.jpg']),
+    ('Beli obat dari apotek secara online', 'Lihat katalog, pesan, dan bayar lewat akun ApotekCare.', 'pill', 'Toko obat ApotekCare', ['obat/paracetamol-500-mg.jpg','obat/vitamin-c-500-mg.jpg','obat/termometer-digital.jpg']),
     ('Tanya asisten AI seputar kesehatan', 'Untuk informasi awal, bukan pengganti pemeriksaan dokter.', 'chat', 'Asisten AI setelah login', []),
     ('Cukupi cairan', 'Minum air putih secara teratur sepanjang hari.', 'heart', 'Tips sehat', ['login/cairan.webp'])
   ] %}
   <div class="flex flex-col gap-4 bg-paper-2 p-4 lg:p-10">
-    <a href="/" class="hidden items-center gap-2 text-lg font-semibold text-ink lg:flex"><span class="grid h-8 w-8 place-items-center rounded-lg bg-brand text-white">{{ icon('plus','w-4 h-4') }}</span>KlinikCare</a>
-    <div data-carousel data-interval="5000" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Informasi KlinikCare"
+    <a href="/" class="hidden items-center gap-2 text-lg font-semibold text-ink lg:flex"><span class="grid h-8 w-8 place-items-center rounded-lg bg-brand text-white">{{ icon('plus','w-4 h-4') }}</span>ApotekCare</a>
+    <div data-carousel data-interval="5000" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Informasi ApotekCare"
          class="relative h-72 overflow-hidden rounded-3xl bg-brand text-white lg:h-auto lg:flex-1">
       {% for title, text, ic, chip, images in slides %}
       <div data-slide class="slide absolute inset-0 flex flex-col px-6 pb-14 pt-6 lg:px-10 lg:pt-10 {{ 'is-active' if loop.first }}" aria-hidden="{{ 'false' if loop.first else 'true' }}">
@@ -28,8 +28,8 @@
   </div>
   <div class="flex items-center justify-center p-6">
     <form method="post" class="w-full max-w-sm"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-      <a href="/" class="flex items-center gap-2 text-lg font-semibold text-ink lg:hidden"><span class="grid h-8 w-8 place-items-center rounded-lg bg-brand text-white">{{ icon('plus','w-4 h-4') }}</span>KlinikCare</a>
-      <h2 class="mt-8 text-3xl font-semibold tracking-tight lg:mt-0">Masuk</h2><p class="mt-2 text-ink-3">Gunakan akun KlinikCare kamu</p>
+      <a href="/" class="flex items-center gap-2 text-lg font-semibold text-ink lg:hidden"><span class="grid h-8 w-8 place-items-center rounded-lg bg-brand text-white">{{ icon('plus','w-4 h-4') }}</span>ApotekCare</a>
+      <h2 class="mt-8 text-3xl font-semibold tracking-tight lg:mt-0">Masuk</h2><p class="mt-2 text-ink-3">Gunakan akun ApotekCare kamu</p>
       <label class="mt-8 block text-sm font-medium">Email<input name="email" type="email" required autocomplete="email" class="mt-2 h-11 w-full rounded-lg border border-ink/15 bg-white px-4 font-normal outline-none transition-colors focus:border-brand" placeholder="nama@email.com"></label>
       <label class="mt-5 block text-sm font-medium">Password<input name="password" type="password" required autocomplete="current-password" class="mt-2 h-11 w-full rounded-lg border border-ink/15 bg-white px-4 font-normal outline-none transition-colors focus:border-brand" placeholder="Password"></label>
       <button class="mt-6 h-11 w-full rounded-lg bg-brand font-medium text-white transition-colors hover:bg-brand-700">Masuk</button>
